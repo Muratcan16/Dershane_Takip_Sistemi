@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobel Eğitim Kurumları - YKS Öğrenci Takip Sistemi</title>
+    <!-- Kurumsal Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome İkon Kütüphanesi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Kurumsal CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Uygulama Montaj Alanı -->
+    <div id="app">
+        <!-- Başlangıç Yükleniyor Ekranı -->
+        <div class="initial-loader">
+            <div class="loader-logo">
+                <svg viewBox="0 0 100 100" class="nobel-svg-logo">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#0A8096" stroke-width="4"/>
+                    <path d="M50 20 L25 55 L35 55 L35 75 L65 75 L65 55 L75 55 Z" fill="#0A8096" stroke="#00ADB5" stroke-width="2"/>
+                    <text x="50" y="47" font-family="'Outfit', sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">N</text>
+                </svg>
+                <h2>NOBEL</h2>
+                <p>EĞİTİM KURUMLARI</p>
+            </div>
+            <div class="spinner"></div>
+            <p class="loading-text">Sistem Hazırlanıyor...</p>
+        </div>
+    </div>
+
+    <!-- harici CDN Kütüphaneleri -->
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Chart.js (Grafikler İçin) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Uygulama Modülleri -->
+    <script src="src/services/supabase.js"></script>
+    <script src="src/components/Countdown.js"></script>
+    <script src="src/components/TargetCard.js"></script>
+    <script src="src/components/CalendarGrid.js"></script>
+    <script src="src/components/Leaderboard.js"></script>
+    <script src="src/components/ChatArea.js"></script>
+    <script src="src/components/AnnouncementCard.js"></script>
+    <script src="src/pages/Login.js"></script>
+    <script src="src/pages/AdminPanel.js"></script>
+    <script src="src/pages/TeacherPanel.js"></script>
+    <script src="src/pages/StudentPanel.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

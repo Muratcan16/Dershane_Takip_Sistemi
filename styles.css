@@ -1,0 +1,1124 @@
+/* Nobel Eğitim Kurumları - Kurumsal Renk Paleti ve Tema */
+:root {
+    --primary: #0A8096;          /* Nobel Petrol Mavisi */
+    --primary-glow: #00ADB5;     /* Parlak Turkuaz */
+    --primary-dark: #055C6D;     /* Koyu Petrol */
+    --bg-main: #0F172A;          /* Derin Slate */
+    --bg-card: #1E293B;          /* Koyu Gri-Mavi */
+    --bg-sidebar: #090D16;       /* Neredeyse Siyah */
+    --border: #334155;           /* Açık Slate Gri */
+    --text: #F8FAFC;             /* Beyaz-Gri */
+    --text-muted: #94A3B8;       /* Sönük Gri */
+    --success: #10B981;          /* Canlı Yeşil */
+    --error: #EF4444;            /* Canlı Kırmızı */
+    --warning: #F59E0B;          /* Turuncu-Sarı */
+    --glass: rgba(30, 41, 59, 0.7);
+    --font-main: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+}
+
+/* Genel Sınıflar ve Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Scrollbar Tasarımı */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-glow);
+}
+
+/* Yükleniyor Ekranı */
+.initial-loader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--bg-main);
+}
+
+.loader-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.nobel-svg-logo {
+    width: 100px;
+    height: 100px;
+}
+
+.loader-logo h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--text);
+    margin-top: 0.5rem;
+}
+
+.loader-logo p {
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    color: var(--primary-glow);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px stroke var(--border);
+    border-top: 3px solid var(--primary-glow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Giriş Sayfası Tasarımı */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.login-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-tabs {
+    display: flex;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 12px;
+    padding: 0.3rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+.login-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.login-tab.active {
+    background: var(--primary);
+    color: var(--text);
+    box-shadow: 0 0 10px rgba(10, 128, 150, 0.4);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-glow);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 2.8rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 10px rgba(0, 173, 181, 0.2);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: var(--primary-glow);
+    box-shadow: 0 0 15px rgba(0, 173, 181, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-muted);
+}
+
+/* Dashboard Şeması */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Görünümü */
+.sidebar {
+    width: 260px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand h3 {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-user {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: var(--text);
+    border: 2px solid var(--primary-glow);
+}
+
+.user-info .user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.user-info .user-role {
+    font-size: 0.75rem;
+    color: var(--primary-glow);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1.5rem 0.8rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.menu-item {
+    margin-bottom: 0.5rem;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-link:hover, .menu-link.active {
+    background: rgba(10, 128, 150, 0.15);
+    color: var(--text);
+}
+
+.menu-link.active {
+    border-left: 4px solid var(--primary-glow);
+    border-radius: 4px 10px 10px 4px;
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--error);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: var(--error);
+    color: var(--text);
+}
+
+/* Ana İçerik Alanı */
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.content-title h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.content-title p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Kart Yapıları */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Sayaç ve Geri Sayım */
+.countdown-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+    border-color: var(--primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: var(--primary-glow);
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.countdown-flex {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;
+}
+
+.countdown-item {
+    text-align: center;
+}
+
+.countdown-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    text-shadow: 0 0 10px rgba(0, 173, 181, 0.3);
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    color: var(--primary-glow);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Tablolar */
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.data-table th {
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--text);
+    font-weight: 600;
+    padding: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Formlar ve Girdiler */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-select {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+}
+
+.form-select:focus {
+    border-color: var(--primary-glow);
+}
+
+.form-textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+    resize: vertical;
+}
+
+.form-textarea:focus {
+    border-color: var(--primary-glow);
+}
+
+/* Bildirimler */
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.notification-bell:hover {
+    color: var(--primary-glow);
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--error);
+    color: white;
+    font-size: 0.65rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 2px solid var(--bg-main);
+}
+
+/* Şık Duyuru Tasarımı */
+.announcement-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.announcement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.announcement-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+.announcement-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.announcement-media {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.announcement-media img,
+.announcement-media video {
+    width: 100%;
+    display: block;
+    max-height: 400px;
+    object-fit: contain;
+    background: #000;
+}
+
+.announcement-attachment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(0, 173, 181, 0.1);
+    border: 1px solid rgba(0, 173, 181, 0.3);
+    color: var(--primary-glow);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.announcement-attachment-btn:hover {
+    background: var(--primary-glow);
+    color: var(--bg-main);
+}
+
+/* Haftalık Takvim / Ders Programı */
+.calendar-wrapper {
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    min-width: 800px;
+}
+
+.calendar-day-label {
+    padding: 0.8rem;
+    text-align: center;
+    font-weight: 600;
+    border-right: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.calendar-day-label:last-child {
+    border-right: none;
+}
+
+.calendar-body {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    min-width: 800px;
+}
+
+.calendar-row {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-row:last-child {
+    border-bottom: none;
+}
+
+.calendar-hour-cell {
+    padding: 0.8rem;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.4);
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-right: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-cell {
+    padding: 0.5rem;
+    border-right: 1px solid var(--border);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.calendar-cell:last-child {
+    border-right: none;
+}
+
+.schedule-item {
+    background: rgba(10, 128, 150, 0.2);
+    border-left: 3px solid var(--primary-glow);
+    padding: 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+.schedule-item-title {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.schedule-item-detail {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+/* Mesajlaşma (Chat) Görünümü */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: calc(100vh - 8rem);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-card);
+}
+
+.chat-sidebar {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.chat-sidebar-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-rooms-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.chat-room-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 0.3rem;
+}
+
+.chat-room-item:hover, .chat-room-item.active {
+    background: rgba(10, 128, 150, 0.15);
+}
+
+.chat-room-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--border);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.chat-room-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-room-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-room-preview {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.chat-messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message-bubble {
+    max-width: 60%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    position: relative;
+    word-break: break-word;
+}
+
+.message-bubble.sent {
+    background: var(--primary);
+    color: var(--text);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.message-bubble.received {
+    background: var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.message-sender {
+    font-size: 0.7rem;
+    color: var(--primary-glow);
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.message-time {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: right;
+    margin-top: 0.3rem;
+}
+
+.chat-input-area {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    color: var(--text);
+    outline: none;
+}
+
+.chat-input:focus {
+    border-color: var(--primary-glow);
+}
+
+.chat-send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.chat-send-btn:hover {
+    background: var(--primary-glow);
+    box-shadow: 0 0 10px rgba(0, 173, 181, 0.4);
+}
+
+/* Modallar */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--error);
+}
+
+/* Hedef ve Ortalama Kartları */
+.target-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+.target-item-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.target-title {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.target-value-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 0.3rem;
+}
+
+.target-net {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-glow);
+}
+
+.target-average {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.target-diff {
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+}
+
+.target-diff.positive {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.target-diff.negative {
+    color: var(--error);
+    background: rgba(239, 104, 104, 0.1);
+}
+
+/* Çalışma Günlüğü İndikatörleri */
+.study-log-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(10, 128, 150, 0.2);
+    color: var(--primary-glow);
+}
+
+/* Hata Mesajları ve Başarı Kutuları */
+.alert-box {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.alert-box.success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--success);
+    color: var(--success);
+}
+
+.alert-box.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--error);
+    color: var(--error);
+}
+
+/* Arama Çubuğu */
+.search-container {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.search-container i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.search-input:focus {
+    border-color: var(--primary-glow);
+}
+
+/* Animasyonlar */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Responsive Düzenler */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 70px;
+    }
+    .sidebar-brand h3,
+    .sidebar-user .user-info,
+    .menu-link span,
+    .sidebar-footer button span {
+        display: none;
+    }
+    .sidebar-brand {
+        justify-content: center;
+        padding: 1rem 0;
+    }
+    .sidebar-user {
+        justify-content: center;
+        padding: 1rem 0;
+    }
+    .menu-link {
+        justify-content: center;
+        padding: 0.8rem;
+    }
+    .main-content {
+        margin-left: 70px;
+    }
+    .chat-layout {
+        grid-template-columns: 80px 1fr;
+    }
+    .chat-sidebar-header h4,
+    .chat-sidebar-header button,
+    .chat-room-info {
+        display: none;
+    }
+    .chat-room-item {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    .login-card {
+        padding: 1.5rem;
+    }
+}
